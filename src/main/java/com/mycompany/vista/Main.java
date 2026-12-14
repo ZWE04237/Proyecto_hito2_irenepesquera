@@ -1,5 +1,6 @@
 package com.mycompany.vista;
 
+import com.luisdbb.tarea3AD2024base.config.StageManager;
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -12,6 +13,7 @@ import java.sql.SQLException;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
 
 /**
  * 
@@ -21,7 +23,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class Main {
     static int opcion = -1;
-
+    protected ConfigurableApplicationContext springContext;
+    protected StageManager stageManager;
+    
     public static void main(String[] args) {
     	SpringApplication.run(Main.class, args);
         

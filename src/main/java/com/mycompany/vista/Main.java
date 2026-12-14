@@ -6,19 +6,25 @@ package com.mycompany.vista;
  */
 import com.mycompany.modelo.SesionUsuario;
 import com.mycompany.servicios.AutenticacionServicio;
+
 import java.io.IOException;
 import java.sql.SQLException;
+
+import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * 
  * @author PC06
  */
+
 @SpringBootApplication
 public class Main {
     static int opcion = -1;
 
     public static void main(String[] args) {
+    	SpringApplication.run(Main.class, args);
+        
         do {
             if (!AutenticacionServicio.haySesion()) {
                 menuInvitado();

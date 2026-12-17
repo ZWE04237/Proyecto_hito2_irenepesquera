@@ -7,20 +7,17 @@
 
 package com.mycompany.vista;
 
-import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 
 import config.StageManager;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import view.FxmlView;
 
-@SpringBootApplication
-public class App extends Application{
+@SpringBootApplication(scanBasePackages = {"com.mycompany", "config", "controller"})
+public class App extends Application {
 
 	protected ConfigurableApplicationContext springContext;
 	protected StageManager stageManager;
@@ -31,28 +28,23 @@ public class App extends Application{
 	}
 
 	public static void main(final String[] args) {
-		SpringApplication.run(App.class, args);
+		Application.launch(App.class, args);
 	}
 
 	@Override
 	public void start(Stage primaryStage) throws Exception {
-		FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
-        loader.setControllerFactory(springContext::getBean);
-        Parent root = loader.load();
-        primaryStage.setTitle("Aplicación Spring Boot + JavaFX");
-        primaryStage.setScene(new Scene(root));
-        primaryStage.show();
-
+		stageManager = springContext.getBean(StageManager.class, primaryStage);
+		primeraEscena();
 	}
 
-	/**
-	 * Useful to override this method by sub-classes wishing to change the first
-	 * Scene to be displayed on startup. Example: Functional tests on main window.
-	 
-	protected void displayInitialScene() {
+	@Override
+	public void stop() throws Exception {
+		springContext.close();
+	}
+
+	protected void primeraEscena() {
 		stageManager.switchScene(FxmlView.LOGIN);
 	}
-	*/
 
 	private ConfigurableApplicationContext springBootApplicationContext() {
 		SpringApplicationBuilder builder = new SpringApplicationBuilder(App.class);

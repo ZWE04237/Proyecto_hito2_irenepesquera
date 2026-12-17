@@ -31,7 +31,7 @@ public class AppJavaConfig {
 //    }
 
     @Bean
-    public ResourceBundle resourceBundle() {
+    public static ResourceBundle resourceBundle() {
         return ResourceBundle.getBundle("Bundle");
     }
     

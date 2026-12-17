@@ -6,6 +6,7 @@ package com.mycompany.vista;
  */
 import com.mycompany.modelo.SesionUsuario;
 import com.mycompany.servicios.AutenticacionServicio;
+import com.mycompany.servicios.Validador;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -121,7 +122,7 @@ public class Main {
             System.out.println("Rellene ambos campos");
             return;
         }
-        if (usuario.contains(" ") || contrasenia.contains(" ")) {
+        if (!Validador.esCredencialValida(usuario) || !Validador.esCredencialValida(contrasenia)) {
             System.out.println("El usuario y la contraseña no pueden contener espacios en blanco");
             return;
         }

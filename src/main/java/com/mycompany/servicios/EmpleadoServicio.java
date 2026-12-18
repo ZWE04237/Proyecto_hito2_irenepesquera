@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.servicios;
 
 import com.mycompany.dao.EmpleadoDAO;
@@ -27,3 +23,6 @@ public class EmpleadoServicio {
         return empleadoDAO.buscarPorUsuario(usuario);
     }
 }
+
+// Transiente: Cuando objeto java sin id aún se está creando y no existe en la BD. No persistido de manera directa
+// Optional<X> significa que puede ser vacío. En consulta todas las condiciones false. Lo devuelve findByX()

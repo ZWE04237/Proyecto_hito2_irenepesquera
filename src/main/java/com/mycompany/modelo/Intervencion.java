@@ -5,11 +5,11 @@
 package com.mycompany.modelo;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
 
 /**
  *
@@ -18,6 +18,8 @@ import java.util.Set;
 
 @Entity
 @Table(name = "intervencion")
+@PrimaryKeyJoinColumn(name = "id_cita")
+@DiscriminatorValue("INTERVENCION")
 public class Intervencion extends Cita{
     @Column(nullable = false)
     private int duracion; //minutos
@@ -25,7 +27,11 @@ public class Intervencion extends Cita{
     @Column(name = "id_enfermero", nullable = false)
     private Long idEnfermero; // siempre 1
     
-    private Set<Long> idCirujanos = new HashSet<>(); // 1 o 2
+    @Column(name = "id_cirujano1", nullable = false)
+    private Long idCirujano1;
+
+    @Column(name = "id_cirujano2")
+    private Long idCirujano2;
 
     public Intervencion(){}
 
@@ -50,16 +56,24 @@ public class Intervencion extends Cita{
         this.idEnfermero = idEnfermero;
     }
 
-    public Set<Long> getIdCirujanos() {
-        return idCirujanos;
+    public Long getIdCirujano1() {
+        return idCirujano1;
     }
 
-    public void setIdCirujanos(Set<Long> idCirujanos) {
-        this.idCirujanos = idCirujanos;
+    public void setIdCirujano1(Long idCirujano1) {
+        this.idCirujano1 = idCirujano1;
+    }
+
+    public Long getIdCirujano2() {
+        return idCirujano2;
+    }
+
+    public void setIdCirujano2(Long idCirujano2) {
+        this.idCirujano2 = idCirujano2;
     }
 
     @Override
     public String toString() {
-        return "Intervencion{" + super.toString() + ", duracion=" + duracion + ", idEnfermero=" + idEnfermero + ", idCirujanos=" + idCirujanos + '}';
+        return "Intervencion{" + super.toString() + ", duracion=" + duracion + ", idEnfermero=" + idEnfermero + ", idCirujano1=" + idCirujano1 + ", idCirujano2=" + idCirujano2 + '}';
     }
 }

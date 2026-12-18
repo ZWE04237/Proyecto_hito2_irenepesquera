@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import java.util.ArrayList;
 
 /**
@@ -37,6 +38,7 @@ public class Historial {
     @JoinColumn(name = "id_paciente", insertable = false, updatable = false)
     private Paciente paciente;
     
+    @Transient
     private ArrayList<Alergia> alergias = new ArrayList<>();
 
     public Historial(){}

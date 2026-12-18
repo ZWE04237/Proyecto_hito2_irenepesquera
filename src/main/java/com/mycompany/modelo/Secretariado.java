@@ -5,7 +5,9 @@
 package com.mycompany.modelo;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 
 /**
@@ -15,6 +17,8 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "secretariado")
+@PrimaryKeyJoinColumn(name = "id_empleado")
+@DiscriminatorValue("SECRETARIADO")
 public class Secretariado extends Empleado{
     @Column(name = "anios_experiencia", nullable = false)
     private int aniosExperiencia;

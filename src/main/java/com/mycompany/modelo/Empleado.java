@@ -5,10 +5,14 @@
 package com.mycompany.modelo;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
 
 /**
@@ -18,6 +22,8 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "empleado")
+@Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name = "tipo", discriminatorType = DiscriminatorType.STRING, columnDefinition = "ENUM('SECRETARIADO', 'ENFERMERIA', 'CIRUJANO')")
 public abstract class Empleado {
     
     @Id

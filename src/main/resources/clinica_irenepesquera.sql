@@ -3,7 +3,7 @@ CREATE DATABASE clinica_irenepesquera CHARACTER SET utf8mb4 COLLATE utf8mb4_span
 USE clinica_irenepesquera;
 
 CREATE TABLE especialidad (
-    id INT NOT NULL,
+    id BIGINT NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(25) NOT NULL,
     CONSTRAINT pk_especialidad PRIMARY KEY (id),
     CONSTRAINT uq_especialidad_nombre UNIQUE (nombre)
@@ -51,10 +51,12 @@ CREATE TABLE cirujano (
     CONSTRAINT fk_cirujano_empleado FOREIGN KEY (id_empleado) REFERENCES empleado (id) ON DELETE CASCADE
 );
 
-CREATE TABLE cirujanoEspecialidad (
+CREATE TABLE cirujano_especialidad (
+    id BIGINT NOT NULL AUTO_INCREMENT,
     id_cirujano BIGINT NOT NULL,
-    id_especialidad INT NOT NULL,
-    CONSTRAINT pk_cirujano_especialidad PRIMARY KEY (id_cirujano, id_especialidad),
+    id_especialidad BIGINT NOT NULL,
+    CONSTRAINT pk_cirujano_especialidad PRIMARY KEY (id),
+    CONSTRAINT uq_cirujano_especialidad UNIQUE (id_cirujano, id_especialidad),
     CONSTRAINT fk_cires_cirujano FOREIGN KEY (id_cirujano) REFERENCES cirujano (id_empleado) ON DELETE CASCADE,
     CONSTRAINT fk_cires_especialidad FOREIGN KEY (id_especialidad) REFERENCES especialidad (id)
 );
@@ -143,4 +145,4 @@ INSERT INTO empleado (id, nombre, apellidos, telefono, email, nifnie, direccion,
 INSERT INTO secretariado (id_empleado, anios_experiencia) VALUES (1, 10);
 INSERT INTO enfermeria (id_empleado, categoria) VALUES (2, 'A');
 INSERT INTO cirujano (id_empleado) VALUES (3);
-INSERT INTO cirujanoEspecialidad (id_cirujano, id_especialidad) VALUES (3, 1), (3, 4);
+INSERT INTO cirujano_especialidad (id_cirujano, id_especialidad) VALUES (3, 1), (3, 4);

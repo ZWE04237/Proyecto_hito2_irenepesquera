@@ -5,7 +5,9 @@
 package com.mycompany.modelo;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
@@ -16,6 +18,8 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "revision")
+@PrimaryKeyJoinColumn(name = "id_cita")
+@DiscriminatorValue("REVISION")
 public class Revision extends Cita{
     @Column(name = "id_enfermero")
     private Long idEnfermero; // anotación

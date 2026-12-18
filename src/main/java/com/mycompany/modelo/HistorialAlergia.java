@@ -30,6 +30,8 @@ public class HistorialAlergia {
     @Column(name = "id_alergia", nullable = false)
     private Long idAlergia;
 
+    public HistorialAlergia() {}
+
     public HistorialAlergia(Long idHistorialAlergia, Long idHistorial, Long idAlergia) {
         this.idHistorialAlergia = idHistorialAlergia;
         this.idHistorial = idHistorial;

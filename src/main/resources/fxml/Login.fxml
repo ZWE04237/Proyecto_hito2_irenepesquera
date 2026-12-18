@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="760.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController">
+<StackPane prefHeight="760.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.controller.LoginController">
    <children>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="520.0" spacing="10.0" StackPane.alignment="CENTER">
          <children>

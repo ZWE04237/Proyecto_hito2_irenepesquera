@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import java.time.LocalDate;
 import java.util.Set;
 
@@ -49,6 +50,7 @@ public class Paciente {
     @OneToMany(mappedBy = "paciente")
     private Set<Tratamiento> tratamientos;
     
+    @Transient
     private Long idHistorial;
     
     @OneToOne(mappedBy = "paciente")

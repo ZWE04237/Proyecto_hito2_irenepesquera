@@ -1,26 +1,44 @@
 package com.mycompany.servicios;
 
-import com.mycompany.dao.EmpleadoDAO;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.mycompany.modelo.Empleado;
-import java.sql.SQLException;
+import com.mycompany.modelo.Especialidad;
+import com.mycompany.repositorio.EmpleadoRepository;
+import com.mycompany.repositorio.EspecialidadRepository;
 
 /**
  *
  * @author irene
  */
+@Service
 public class EmpleadoServicio {
-    private static final EmpleadoDAO empleadoDAO = new EmpleadoDAO();
 
-    public static void registrar(Empleado empleado) throws SQLException {
-        empleadoDAO.insertar(empleado);
+    @Autowired
+    private EmpleadoRepository empleadoRepository;
+
+    @Autowired
+    private EspecialidadRepository especialidadRepository;
+
+    @Transactional
+    public Empleado registrar(Empleado empleado) {
+        return empleadoRepository.save(empleado);
     }
 
-    public static boolean existeNifnie(String nifnie) throws SQLException {
-        return empleadoDAO.existeNifnie(nifnie);
+    public boolean existeNifnie(String nifnie) {
+        return empleadoRepository.existsByNifnie(nifnie);
     }
 
-    public static Empleado verFicha(String usuario) throws SQLException {
-        return empleadoDAO.buscarPorUsuario(usuario);
+    public Empleado verFicha(String usuario) {
+        return empleadoRepository.findByUsuario(usuario);
+    }
+
+    public List<Especialidad> listarEspecialidades() {
+        return especialidadRepository.findAllByOrderByIdAsc();
     }
 }
 

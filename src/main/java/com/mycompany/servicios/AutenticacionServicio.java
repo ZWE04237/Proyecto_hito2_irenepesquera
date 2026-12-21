@@ -4,45 +4,49 @@
  */
 package com.mycompany.servicios;
 
-import com.mycompany.dao.ConexionBD;
-import com.mycompany.dao.EmpleadoDAO;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
 import com.mycompany.modelo.Cirujano;
 import com.mycompany.modelo.Empleado;
 import com.mycompany.modelo.Enfermeria;
 import com.mycompany.modelo.SesionUsuario;
 import com.mycompany.modelo.SesionUsuario.TipoUsuario;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.Properties;
+import com.mycompany.repositorio.EmpleadoRepository;
 
 /**
  *
  * @author irene
  */
+@Service
 public class AutenticacionServicio {
 
-    static String RUTA_PROPIEDADES = "src\\main\\resources\\application.properties";
-    private static final EmpleadoDAO empleadoDAO = new EmpleadoDAO();
-    private static SesionUsuario sesion;
+    @Autowired
+    private EmpleadoRepository empleadoRepository;
 
-    public static SesionUsuario login(String usuario, String contrasenia) throws IOException, SQLException {
+    @Value("${admin.usuario}")
+    private String adminUsuario;
+
+    @Value("${admin.password}")
+    private String adminPassword;
+
+    private SesionUsuario sesion;
+
+    public SesionUsuario login(String usuario, String contrasenia) {
         // Primero admin
-        Properties propiedades = cargarPropiedades();
-        if (usuario.equals(propiedades.getProperty("admin.usuario"))
-                && contrasenia.equals(propiedades.getProperty("admin.password"))) {
+        if (usuario.equals(adminUsuario) && contrasenia.equals(adminPassword)) {
             return sesion = new SesionUsuario(usuario, "Administrador", TipoUsuario.ADMIN);
         }
-
         // Resto de perfiles
-        Empleado empleado = empleadoDAO.buscarEmpleado(usuario, contrasenia);
-        if (empleado == null) {
+        Empleado empleado = empleadoRepository.findByUsuario(usuario);
+        if (empleado == null || !contrasenia.equals(empleado.getPassword())) {
             return null;
         }
         return sesion = new SesionUsuario(usuario, empleado.getNombre() + " " + empleado.getApellidos(), determinarRol(empleado));
     }
-    
-    public static TipoUsuario determinarRol(Empleado empleado) {
+
+    public TipoUsuario determinarRol(Empleado empleado) {
         if (empleado instanceof Enfermeria) {
             return TipoUsuario.ENFERMERIA;
         } else if (empleado instanceof Cirujano) {
@@ -51,54 +55,38 @@ public class AutenticacionServicio {
         return TipoUsuario.SECRETARIADO;
     }
 
-    public static void logout() {
+    public void logout() {
         sesion = null;
     }
 
-    public static boolean isSecretariado() {
+    public boolean isSecretariado() {
         return sesion != null && (sesion.getRol() == TipoUsuario.SECRETARIADO || sesion.getRol() == TipoUsuario.ADMIN);
     }
 
-    public static boolean isEnfermeria() {
+    public boolean isEnfermeria() {
         return sesion != null && (sesion.getRol() == TipoUsuario.ENFERMERIA || sesion.getRol() == TipoUsuario.ADMIN);
     }
 
     // De momento sin admin. Admin no es empleado, no debería ver su ficha
     // Cuando metan CU que también haga admin --> puedeHacerX() = isCirujano || isAdmin
-    public static boolean isCirujano() { 
-        return sesion != null && sesion.getRol() == TipoUsuario.CIRUJANO; 
+    public boolean isCirujano() {
+        return sesion != null && sesion.getRol() == TipoUsuario.CIRUJANO;
     }
-    
+
     // Sin uso ahora
-    public static boolean isAdmin() { 
-        return sesion != null && sesion.getRol() == TipoUsuario.ADMIN; 
+    public boolean isAdmin() {
+        return sesion != null && sesion.getRol() == TipoUsuario.ADMIN;
     }
 
-    public static boolean existeUsuario(String username) throws IOException, SQLException {
-        if (username.equals(cargarPropiedades().getProperty("admin.usuario"))) {
-            return true;
-        }
-        return empleadoDAO.existeUsuario(username);
+    public boolean existeUsuario(String username) {
+        return username.equals(adminUsuario) || empleadoRepository.existsByUsuario(username);
     }
 
-    static Properties cargarPropiedades() throws IOException {
-        Properties propiedades = new Properties();
-        try (FileInputStream is = new FileInputStream(RUTA_PROPIEDADES)) {
-            propiedades.load(is);
-        }
-        return propiedades;
-    }
-
-    public static SesionUsuario getSesion() {
+    public SesionUsuario getSesion() {
         return sesion;
     }
 
-    public static boolean haySesion() {
+    public boolean haySesion() {
         return sesion != null;
-    }
-
-    // Cierra la única conexión con la BD al salir del programa
-    public static void cerrarConexion() {
-        ConexionBD.cerrarConexion();
     }
 }

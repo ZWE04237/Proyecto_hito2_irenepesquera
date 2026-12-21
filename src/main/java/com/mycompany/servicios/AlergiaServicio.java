@@ -4,8 +4,6 @@
  */
 package com.mycompany.servicios;
 
-import com.mycompany.modelo.Alergia;
-import com.mycompany.modelo.Medicamento;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -16,16 +14,21 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
+import com.mycompany.modelo.Alergia;
+import com.mycompany.modelo.Medicamento;
+
 /**
  *
  * @author irene
  */
-
+@Service
 public class AlergiaServicio {
 
-    static String RUTA_ALERGIAS = "src\\main\\alergias";
+    private static final String RUTA_ALERGIAS = "src\\main\\alergias";
 
-    private static File[] listarFicheros() {
+    private File[] listarFicheros() {
         File carpeta = new File(RUTA_ALERGIAS);
         // Aunque va a existir...
         if (!carpeta.exists()) {
@@ -36,7 +39,7 @@ public class AlergiaServicio {
     }
 
     // "errores" es la lista de ficheros que no se pueden leer
-    public static List<Alergia> listarAlergias(List<String> errores) {
+    public List<Alergia> listarAlergias(List<String> errores) {
         List<Alergia> alergias = new ArrayList<>();
         for (File f : listarFicheros()) {
             try {
@@ -48,14 +51,14 @@ public class AlergiaServicio {
         alergias.sort(Comparator.comparing(Alergia::getId));
         return alergias;
     }
-    
-    private static Alergia leerFichero(File fichero) throws IOException, ClassNotFoundException {
+
+    private Alergia leerFichero(File fichero) throws IOException, ClassNotFoundException {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fichero))) {
             return (Alergia) ois.readObject();
         }
     }
-    
-    private static Long calcularSiguienteId() {
+
+    private Long calcularSiguienteId() {
         Long maxId = 0L;
         for (File fichero : listarFicheros()) {
             try {
@@ -70,13 +73,13 @@ public class AlergiaServicio {
         return maxId + 1;
     }
 
-    public static Alergia crearAlergia(String nombreAlergia, String nombreMedicamento, String principioActivo, int dosisMaxima) {
+    public Alergia crearAlergia(String nombreAlergia, String nombreMedicamento, String principioActivo, int dosisMaxima) {
         Long id = calcularSiguienteId();
         Medicamento medicamento = new Medicamento(id, nombreMedicamento, principioActivo, dosisMaxima);
         return new Alergia(id, nombreAlergia, medicamento);
     }
 
-    public static Alergia buscarPorId(Long id) throws IOException, ClassNotFoundException {
+    public Alergia buscarPorId(Long id) throws IOException, ClassNotFoundException {
         File fichero = new File(RUTA_ALERGIAS, id + ".dat");
         if (!fichero.exists()) {
             return null;
@@ -85,14 +88,10 @@ public class AlergiaServicio {
     }
 
     // Puede sobreescribir
-    public static void guardarAlergia(Alergia alergia) throws IOException {
+    public void guardarAlergia(Alergia alergia) throws IOException {
         File fichero = new File(RUTA_ALERGIAS, alergia.getId() + ".dat");
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fichero))) {
             oos.writeObject(alergia);
         }
     }
-
-    
-
-    
 }

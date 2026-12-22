@@ -3,7 +3,7 @@ package com.mycompany.view;
 import java.util.ResourceBundle;
 
 public enum FxmlView {
-	USER {
+	ADMIN {
 		@Override
 		public String getTitle() {
 			return getStringFromResourceBundle("inicio.title");
@@ -11,7 +11,40 @@ public enum FxmlView {
 
 		@Override
 		public String getFxmlFile() {
-			return "/fxml/User.fxml";
+			return "/fxml/InicioAdmin.fxml";
+		}
+	},
+	CIRUGIA {
+		@Override
+		public String getTitle() {
+			return getStringFromResourceBundle("inicio.title");
+		}
+
+		@Override
+		public String getFxmlFile() {
+			return "/fxml/InicioCirugia.fxml";
+		}
+	},
+	ENFERMERIA {
+		@Override
+		public String getTitle() {
+			return getStringFromResourceBundle("inicio.title");
+		}
+
+		@Override
+		public String getFxmlFile() {
+			return "/fxml/InicioEnfermeria.fxml";
+		}
+	},
+	SECRETARIADO {
+		@Override
+		public String getTitle() {
+			return getStringFromResourceBundle("inicio.title");
+		}
+
+		@Override
+		public String getFxmlFile() {
+			return "/fxml/InicioSecretariado.fxml";
 		}
 	},
 	LOGIN {

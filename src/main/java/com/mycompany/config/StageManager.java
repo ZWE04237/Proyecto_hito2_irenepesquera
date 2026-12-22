@@ -6,6 +6,7 @@ import java.util.Objects;
 
 import org.slf4j.Logger;
 
+import com.mycompany.modelo.SesionUsuario.TipoUsuario;
 import com.mycompany.view.FxmlView;
 
 import javafx.application.Platform;
@@ -28,7 +29,17 @@ public class StageManager {
         Parent viewRootNodeHierarchy = loadViewNodeHierarchy(view.getFxmlFile());
         show(viewRootNodeHierarchy, view.getTitle());
     }
-    
+
+    public void redirigirInicio(final TipoUsuario rol) {
+        FxmlView view = switch (rol) {
+            case ADMIN -> FxmlView.ADMIN;
+            case CIRUJANO -> FxmlView.CIRUGIA;
+            case ENFERMERIA -> FxmlView.ENFERMERIA;
+            case SECRETARIADO -> FxmlView.SECRETARIADO;
+        };
+        switchScene(view);
+    }
+
     private void show(final Parent rootnode, String title) {
         Scene scene = prepareScene(rootnode);
         primaryStage.setTitle(title);

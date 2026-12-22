@@ -9,7 +9,6 @@ import com.mycompany.config.StageManager;
 import com.mycompany.modelo.SesionUsuario;
 import com.mycompany.servicios.AutenticacionServicio;
 import com.mycompany.servicios.Validador;
-import com.mycompany.view.FxmlView;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -43,7 +42,7 @@ public class LoginController {
     @FXML
     void iniciarSesion(ActionEvent event) {
         if (autenticar(txtUsuario.getText(), pswContrasenia.getText())) {
-            stageManager.switchScene(FxmlView.USER);
+            stageManager.redirigirInicio(autenticacionServicio.getSesion().getRol());
         }
     }
 
